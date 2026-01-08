@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace Fusion_API.Models;
 
@@ -18,11 +19,12 @@ public class OrderHeader
 
   public string ApplicationUserId { get; set; } = string.Empty;
   [ForeignKey("ApplicationUserId")]
-  public ApplicationUser ApplicationUser { get; set; } = new();
+  public ApplicationUser? ApplicationUser { get; set; }
 
   public Double OrderTotal { get; set; }
   public string Status { get; set; } = string.Empty;
   public int TotalItem { get; set; }
 
+  [JsonIgnore]
   public List<OrderDetail> OrderDetails { get; set; } = new();
 }

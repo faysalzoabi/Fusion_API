@@ -231,6 +231,9 @@ namespace Fusion_API.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("Rating")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("OrderDetailId");
 
                     b.HasIndex("MenuItemId");

@@ -26,7 +26,16 @@ namespace Fusion_API.Controllers
         [HttpGet]
         public IActionResult GetMenuItems()
         {
-            _response.Result = _db.MenuItems.ToList();
+            List<MenuItems> menuItems = _db.MenuItems.ToList();
+            List<OrderDetail> orderDetailsWithRating = _db.OrderDetails.Where(u => u.Rating != null).ToList();
+            foreach (var menuItem in menuItems)
+            {
+                var ratings = orderDetailsWithRating.Where(u => u.MenuItemId == menuItem.Id)
+                                                    .Select(u => u.Rating.Value);
+                double avgRating = ratings.Any() ? ratings.Average() : 0;
+                menuItem.Rating = avgRating;
+            }
+
             _response.StatusCode = HttpStatusCode.OK;
             return Ok(_response);
         }
@@ -42,6 +51,12 @@ namespace Fusion_API.Controllers
             }
 
             MenuItems? menuItem = _db.MenuItems.FirstOrDefault(u => u.Id == id);
+            List<OrderDetail> orderDetailsWithRating = _db.OrderDetails.Where(u => u.Rating != null && u.MenuItemId == menuItem.Id).ToList()''
+
+
+            var ratings = orderDetailsWithRating.Select(u => u.Rating.Value);
+            double avgRating = ratings.Any() ? ratings.Average() : 0;
+            menuItem.Rating = avgRating;
             _response.Result = menuItem;
             _response.StatusCode = HttpStatusCode.OK;
             return Ok(_response);
