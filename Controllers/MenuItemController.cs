@@ -51,7 +51,7 @@ namespace Fusion_API.Controllers
             }
 
             MenuItems? menuItem = _db.MenuItems.FirstOrDefault(u => u.Id == id);
-            List<OrderDetail> orderDetailsWithRating = _db.OrderDetails.Where(u => u.Rating != null && u.MenuItemId == menuItem.Id).ToList()''
+            List<OrderDetail> orderDetailsWithRating = _db.OrderDetails.Where(u => u.Rating != null && u.MenuItemId == menuItem.Id).ToList();
 
 
             var ratings = orderDetailsWithRating.Select(u => u.Rating.Value);
